@@ -1,0 +1,78 @@
+# Datadog Agent NDM設定例
+# /etc/datadog-agent/conf.d/snmp.d/conf.yaml
+#
+# ⚠️ セキュリティ警告:
+# - このファイルのauthKeyとprivKeyは学習・検証用のデモ認証情報です
+# - 本番環境では強力でユニークなパスワードに変更してください
+# - <VYOS_PRIVATE_IP>と<VYOS_SUBNET_CIDR>を実際の値に置き換えてください
+
+init_config:
+  loader: core
+
+instances:
+  - ip_address: "<VYOS_PRIVATE_IP>"  # VyOSのプライベートIP（Terraform outputから取得）
+    port: 161
+    snmp_version: 3
+    
+    # ネットワーク設定
+    network_address: "<VYOS_SUBNET_CIDR>"  # VyOSが属するネットワーク（例: 10.0.102.0/24）
+    
+    # SNMP v3 認証設定
+    user: "ddagent"
+    authProtocol: "SHA"
+    authKey: "datadog123!"
+    privProtocol: "AES"
+    privKey: "datadog456!"
+    
+    # デバイス情報
+    profile: "generic-device"
+    
+    # タグ設定
+    tags:
+      - "device_type:router"
+      - "vendor:vyos"
+      - "environment:sandbox"
+      - "location:aws-tokyo"
+    
+    # メトリクス収集設定
+    metrics:
+      # システム情報
+      - OID: "1.3.6.1.2.1.1.1.0"  # sysDescr
+        name: "system.description"
+      - OID: "1.3.6.1.2.1.1.3.0"  # sysUpTime
+        name: "system.uptime"
+      - OID: "1.3.6.1.2.1.1.5.0"  # sysName
+        name: "system.name"
+      
+      # インターフェース統計（eth0）
+      - OID: "1.3.6.1.2.1.2.2.1.10.2"  # ifInOctets.2 (eth0)
+        name: "interface.in_octets"
+        tags:
+          - "interface:eth0"
+      - OID: "1.3.6.1.2.1.2.2.1.16.2"  # ifOutOctets.2 (eth0)
+        name: "interface.out_octets"
+        tags:
+          - "interface:eth0"
+      - OID: "1.3.6.1.2.1.2.2.1.8.2"   # ifOperStatus.2 (eth0)
+        name: "interface.status"
+        tags:
+          - "interface:eth0"
+      
+      # CPU使用率
+      - OID: "1.3.6.1.4.1.2021.11.9.0"  # ssCpuUser
+        name: "cpu.user"
+      - OID: "1.3.6.1.4.1.2021.11.10.0" # ssCpuSystem
+        name: "cpu.system"
+      
+      # メモリ使用量
+      - OID: "1.3.6.1.4.1.2021.4.5.0"   # memTotalReal
+        name: "memory.total"
+      - OID: "1.3.6.1.4.1.2021.4.6.0"   # memAvailReal
+        name: "memory.available"
+    
+    # 収集間隔（秒）
+    min_collection_interval: 30
+    
+    # タイムアウト設定
+    timeout: 10
+    retries: 3

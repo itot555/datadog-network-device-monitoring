@@ -1,0 +1,22 @@
+# Datadog Agent メイン設定ファイル (datadog.yaml) の追加設定
+# /etc/datadog-agent/datadog.yaml に追加する設定
+#
+# ⚠️ セキュリティ警告:
+# - authKeyとprivKeyは学習・検証用のデモ認証情報です
+# - 本番環境では強力でユニークなパスワードに変更してください
+
+# Network Device Monitoring 設定
+network_devices:
+  namespace: "vyos-test"  # VyOSテスト環境用の名前空間
+  snmp_traps:
+    enabled: true
+    port: 162  # 標準のSNMP trapポート
+    community_strings:  # SNMP v2c用（互換性のため）
+      - "public"
+    bind_host: 0.0.0.0  # すべてのインターフェースで待ち受け
+    users:  # SNMP v3ユーザー設定
+      - user: "ddagent"
+        authKey: "datadog123!"
+        authProtocol: "SHA"
+        privKey: "datadog456!"
+        privProtocol: "AES"

@@ -1,0 +1,75 @@
+# Datadog Agent NetFlow設定ファイル
+# /etc/datadog-agent/conf.d/netflow.d/conf.yaml
+
+init_config:
+
+instances:
+  # NetFlow v9設定
+  - flow_type: netflow9
+    port: 2055
+    bind_host: 0.0.0.0
+    
+    # VyOSデバイス設定
+    namespace: vyos-test
+    
+    # タグ設定
+    tags:
+      - "device_type:router"
+      - "vendor:vyos"
+      - "environment:test"
+      - "location:aws"
+      - "source_ip:<VYOS_PRIVATE_IP>"
+    
+    # フロー集約設定
+    aggregator_buffer_size: 1000
+    aggregator_flush_timeout: 300
+    
+    # フィールドマッピング設定
+    enrichment_table:
+      # インターフェースマッピング
+      - field: if_index_in
+        value: 2
+        tags:
+          - "interface:eth0"
+          - "direction:ingress"
+      - field: if_index_out
+        value: 2
+        tags:
+          - "interface:eth0"
+          - "direction:egress"
+    
+    # プロトコル解析設定
+    protocols:
+      - name: "HTTP"
+        port: 80
+        tags: ["protocol:http"]
+      - name: "HTTPS"
+        port: 443
+        tags: ["protocol:https"]
+      - name: "SSH"
+        port: 22
+        tags: ["protocol:ssh"]
+      - name: "DNS"
+        port: 53
+        tags: ["protocol:dns"]
+      - name: "SNMP"
+        port: 161
+        tags: ["protocol:snmp"]
+    
+  # sFlow設定 (オプション)
+  - flow_type: sflow5
+    port: 6343
+    bind_host: 0.0.0.0
+    
+    namespace: vyos-test-sflow
+    
+    tags:
+      - "device_type:router"
+      - "vendor:vyos"
+      - "environment:test"
+      - "location:aws"
+      - "source_ip:<VYOS_PRIVATE_IP>"
+      - "flow_type:sflow"
+    
+    aggregator_buffer_size: 1000
+    aggregator_flush_timeout: 300

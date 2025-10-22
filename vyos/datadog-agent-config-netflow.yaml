@@ -1,0 +1,15 @@
+# Datadog Agent メイン設定ファイル (datadog.yaml) への追加設定
+# NetFlow監視用の設定
+
+# Network Performance Monitoring設定
+network_devices:
+  # NetFlow設定
+  netflow:
+    enabled: true
+    listeners:
+      - flow_type: netflow9
+        port: 2055
+      - flow_type: sflow5
+        port: 6343
+  
+reverse_dns_enrichment_enabled: false

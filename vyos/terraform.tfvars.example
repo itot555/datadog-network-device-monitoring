@@ -1,0 +1,15 @@
+# AWS Region
+region = "ap-northeast-1"
+
+# VyOS Instance Configuration
+vyos_instance_type = "t3.small"
+vyos_volume_size   = 20
+
+# Network Configuration (Required)
+vpc_id            = "vpc-xxxxxxxxxxxxxxxxx"
+public_subnet_id  = "subnet-xxxxxxxxxxxxxxxxx"
+security_group_ids = ["sg-xxxxxxxxxxxxxxxxx"]
+
+# IAM Configuration (Optional)
+# iam_instance_profile_name = "my-instance-profile"
+
