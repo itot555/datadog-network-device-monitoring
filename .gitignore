@@ -1,0 +1,230 @@
+# Terraform関連
+# -----------------------------------------------------------------------------
+# Terraform state files
+**/.*.tfstate
+**/.*.tfstate.*
+**/.*.tfstate.backup
+
+# Terraform lock files (バージョン管理する場合はコメントアウト)
+**/.terraform.lock.hcl
+
+# Terraform directories
+**/.terraform/
+**/.terraform.tfstate.lock.info
+
+# Terraform variable files (機密情報が含まれる可能性)
+**/terraform.tfvars
+**/terraform.tfvars.*
+!**/terraform.tfvars.example
+**/locals.tf
+
+# Terraform plan files
+**/*.tfplan
+
+# Terraform crash log files
+**/*.crash.log
+**/*.crash.*.log
+
+# Kubernetes関連
+# -----------------------------------------------------------------------------
+# kubectl configuration (機密情報)
+kubeconfig
+*.kubeconfig
+
+# Helm charts dependencies
+charts/
+Chart.lock
+
+# Kubernetes secrets (機密情報)
+*-secret.yaml
+*-secrets.yaml
+
+# Java/Maven関連 (springboot-apm-demo用)
+# -----------------------------------------------------------------------------
+# Maven target directory
+**/target/
+**/target/**
+
+# Maven wrapper files (通常は含める場合が多いですが、念のため)
+**/.mvn/wrapper/maven-wrapper.jar
+
+# IDE files
+**/.vscode/
+**/.idea/
+**/*.iml
+**/*.iws
+**/*.ipr
+
+# Java compiled class files
+**/*.class
+
+# Log files
+**/*.log
+
+# Docker/Container関連
+# -----------------------------------------------------------------------------
+# Docker build context (不要な場合)
+**/Dockerfile.build
+
+# Container runtime files
+**/.dockerignore.bak
+
+# AWS関連の機密情報
+# -----------------------------------------------------------------------------
+# AWS credentials (絶対に含めてはいけない)
+**/aws-credentials
+**/credentials
+**/.aws/
+
+# SSH Keys (セキュリティ重要)
+**/*.pem
+**/*.key
+**/keys/*
+!**/keys/.gitkeep
+**/ssh-key*
+**/*-ssh-key*
+
+# ECR認証情報
+**/ecr-login.sh
+
+# EKS関連の機密ファイル
+# -----------------------------------------------------------------------------
+# kubeconfig files
+**/admin.conf
+**/kubelet.conf
+**/controller-manager.conf
+**/scheduler.conf
+
+# Certificate files
+**/*.crt
+**/*.cert
+**/*.ca-bundle
+
+# Datadog関連の機密情報
+# -----------------------------------------------------------------------------
+# Datadog API keys
+**/datadog-api-key
+**/dd-api-key.txt
+
+# バックアップファイル
+# -----------------------------------------------------------------------------
+# Backup files
+**/*.backup
+**/*.bak
+**/*.orig
+**/*.tmp
+**/*.swp
+**/*.swo
+**/*~
+
+# OS generated files
+# -----------------------------------------------------------------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# Logs and temporary files
+# -----------------------------------------------------------------------------
+# Application logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Local environment files
+# -----------------------------------------------------------------------------
+# Environment variable files (機密情報の可能性)
+.env
+.env.local
+.env.*.local
+
+# Local configuration overrides
+**/local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# Testing and development
+# -----------------------------------------------------------------------------
+# Test output
+**/test-results/
+**/coverage/
+
+# Development databases
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+
+# 特定ファイルの除外
+# -----------------------------------------------------------------------------
+# 実際のAWSアカウントIDが含まれる設定ファイル
+# (プレースホルダ版のみgitに含める)
+!**/deploy/deployment.yaml.template
+!**/deploy/configmap.yaml.template
+
+# Exclude specific files that might contain sensitive information
+!**/datadog-agent.yaml.template
+
+# Build artifacts
+# -----------------------------------------------------------------------------
+# Distribution files
+**/dist/
+**/build/
+
+# Node modules (もしNode.js関連があれば)
+**/node_modules/
+
+# Python cache (もしPython関連があれば)
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# その他
+# -----------------------------------------------------------------------------
+# vim swap files
+*.swp
+*.swo
+
+# Emacs backup files
+*~
+
+# JetBrains IDEs
+**/.idea/
+**/*.iml
+
+# Visual Studio Code
+**/.vscode/settings.json
+**/.vscode/launch.json
+**/.vscode/extensions.json
+
+# Archive files
+*.zip
+*.tar.gz
+*.tgz
+*.rar
